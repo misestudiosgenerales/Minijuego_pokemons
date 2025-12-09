@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Campo Pokémon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="campo-batalla">
+
+    <!-- POKÉMON ENEMIGO -->
+    <div class="pokemon enemigo">
+      <div class="equipo">
+        <button class="mini-pokemon activo"
+                data-destino="enemigo"
+                data-indice="0"
+                data-imagen="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1.gif">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1.gif" alt="Bulbasaur">
+        </button>
+
+        <button class="mini-pokemon"
+                data-destino="enemigo"
+                data-indice="1"
+                data-imagen="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/4.gif">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/4.gif" alt="Charmander">
+        </button>
+
+        <button class="mini-pokemon"
+                data-destino="enemigo"
+                data-indice="2"
+                data-imagen="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/7.gif">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/7.gif" alt="Squirtle">
+        </button>
+      </div>
+
+      <div class="pokemon-principal">
+        <img id="enemigo-activo"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1.gif"
+             alt="Pokémon enemigo">
+      </div>
+    </div>
+
+    <!-- POKÉMON JUGADOR -->
+    <div class="pokemon jugador">
+      <div class="equipo">
+        <button class="mini-pokemon activo"
+                data-destino="jugador"
+                data-indice="0"
+                data-imagen="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif" alt="Pikachu">
+        </button>
+
+        <button class="mini-pokemon"
+                data-destino="jugador"
+                data-indice="1"
+                data-imagen="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/39.gif">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/39.gif" alt="Jigglypuff">
+        </button>
+
+        <button class="mini-pokemon"
+                data-destino="jugador"
+                data-indice="2"
+                data-imagen="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/35.gif">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/35.gif" alt="Clefairy">
+        </button>
+      </div>
+
+      <div class="pokemon-principal">
+        <img id="jugador-activo"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif"
+             alt="Tu Pokémon">
+      </div>
+    </div>
+
+    <!-- TARJETA ESTADO ENEMIGO -->
+    <div class="estado-pokemon enemigo-estado">
+      <div class="nombre-nivel">
+        <span id="enemigo-nombre">Bulbasaur</span> <span id="enemigo-nivel">Nv12</span>
+      </div>
+      <div class="tipo">
+        <span id="enemigo-tipo">Planta/Veneno</span>
+      </div>
+      <div class="barra-ps">
+        <div id="ps-enemigo" class="ps"></div>
+      </div>
+      <div class="ps-texto">
+        <span id="enemigo-ps-texto">35 / 35</span>
+      </div>
+    </div>
+
+    <!-- TARJETA ESTADO JUGADOR -->
+    <div class="estado-pokemon jugador-estado">
+      <div class="nombre-nivel">
+        <span id="jugador-nombre">Pikachu</span> <span id="jugador-nivel">Nv15</span>
+      </div>
+      <div class="tipo">
+        <span id="jugador-tipo">Eléctrico</span>
+      </div>
+      <div class="barra-ps">
+        <div id="ps-jugador" class="ps"></div>
+      </div>
+      <div class="ps-texto">
+        <span id="jugador-ps-texto">40 / 40</span>
+      </div>
+    </div>
+
+    <!-- CONTROLES DEL JUGADOR -->
+    <div class="controles">
+      <button id="boton-atacar">Atacar</button>
+      <div id="mensajes" class="mensajes">¡El combate comienza!</div>
+    </div>
+
+  </div>
+
+  <script src="funciones.js"></script>
+</body>
+</html>

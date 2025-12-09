@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.campo-batalla {
+  width: 100vw;
+  height: 100vh;
+  background-image: url("img/campo_pokemon.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.pokemon {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.pokemon.enemigo {
+  margin-top: 6%;
+  margin-right: 6%;
+  top: 12%;
+  right: 11%;
+}
+
+.pokemon.jugador {
+  bottom: 4%;
+  left: 10%;
+}
+
+.pokemon-principal {
+  width: 270px;
+  height: 270px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.pokemon-principal img {
+  width: 250px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.pokemon.enemigo .pokemon-principal img {
+  transform: translate(5px, 26px);
+}
+
+.pokemon.jugador .pokemon-principal img {
+  transform: scaleX(-1) translate(-10px, 24px);
+}
+
+.equipo {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: -12px;
+}
+
+.mini-pokemon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mini-pokemon img {
+  width: 46px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.mini-pokemon.activo {
+  border-width: 4px;
+  transform: scale(1.2);
+}
+
+/* Opcional: estilo cuando un pokémon está debilitado */
+.mini-pokemon.debilitado {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+/* Barras de vida */
+
+.barra-vida {
+  width: 180px;
+  height: 16px;
+  border: 2px solid #000;
+  background: #555;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vida {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #2ecc71, #f1c40f, #e74c3c);
+}
+
+/* Controles y mensajes */
+
+.controles {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#boton-atacar {
+  padding: 8px 18px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  background: #ffcc00;
+  cursor: pointer;
+}
+
+#boton-atacar:disabled {
+  background: #999;
+  cursor: default;
+}
+
+.mensajes {
+  min-height: 24px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.estado-pokemon {
+  width: 220px;
+  background: #f4f4f4;
+  border: 3px solid #000;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: "Arial", sans-serif;
+}
+
+.enemigo-estado {
+  position: absolute;
+  top: 12%;
+  right: 18%;
+}
+
+.jugador-estado {
+  position: absolute;
+  bottom: 43%;
+  left: 11%;
+}
+
+
+.nombre-nivel {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.tipo {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.barra-ps {
+  width: 160px;
+  height: 12px;
+  background: #555;
+  border: 2px solid #000;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 3px 0;
+}
+
+.ps {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to right, #2ecc71, #f1c40f, #e74c3c);
+}
+
+.ps-texto {
+  font-size: 14px;
+  text-align: right;
+  margin-top: -2px;
+  font-weight: bold;
+}
+
+.pokemon-principal.temblor {
+  animation: temblor 0.35s linear;
+}
+
+@keyframes temblor {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-8px); }
+  40%  { transform: translateX(8px); }
+  60%  { transform: translateX(-6px); }
+  80%  { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+.pokemon-principal.muerte {
+  animation: muerte 0.6s ease-out;
+}
+
+@keyframes muerte {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.7);
+  }
+}
